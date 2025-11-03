@@ -17,15 +17,15 @@ class qr_command(commands.Cog):
 
     @commands.hybrid_command('qrcode', help='Creates qrcode')
     @commands.cooldown(1, 3, commands.BucketType.user)
-    async def qrcode(self, ctx, data, backgroundcolor:str = "white", color:str = "black"):
+    async def qrcode(self, ctx, data, backgroundcolor:str = "white", color:str = "black", box_size:int = 10):
         try:
             qr = QRCode(
                 version=1,
                 error_correction=qrcode.constants.ERROR_CORRECT_L,
-                box_size=10,
-                border=4,
+                box_size=box_size,
+                border=2,
             )
-
+            # colors check (hex,name of colors)
             async def is_hex_color(hexcolor):
                 hex_color_pattern = r'^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$'
                 return bool(re.match(hex_color_pattern, hexcolor))
@@ -56,15 +56,22 @@ class qr_command(commands.Cog):
                 return
 
 
+            #generate QRcode
+            qr.add_data(data)
+            qr.make(fit=True)
+
             img = qr.make_image(
                 fill_color=color,
                 back_color=backgroundcolor
             )
 
+            #Buffer and send to discord
             type(img)
             buffer = io.BytesIO()
             img.save(buffer, format="PNG")
             buffer.seek(0)
+
+
 
             file = discord.File(buffer, filename="qrcode.png")
 
