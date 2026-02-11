@@ -4,6 +4,10 @@
 <div align="center">
     <img src="Sources/img.jpeg" alt="Sources/img.jpeg">
 </div>
+<p align="center">
+  <a href="docs/CODEBASE_GUIDE_RU.md">📘 Кодовая база для новичков (RU)</a>
+</p>
+
 <h2 align="center">🚀 Install</h2>
 <ol>
     <li>Clone repository:
